@@ -1,0 +1,100 @@
+﻿@page
+@{
+    Layout = null;
+
+    // ====== EDIT YOUR DETAILS HERE ======
+    var fullName = "Vincent Dela Concepcion";
+    var title = "BS Information Technology Student";
+    var about = "I am a passionate student who loves building web applications and learning new technologies. I enjoy solving problems and turning ideas into working software.";
+    var email = "juan.delacruz@email.com";
+    var phone = "+63 900 000 0000";
+    var github = "github.com/vincentdelaconcepcion";
+    var location = "Carcar City, Cebu, Philippines";
+    var skills = new Dictionary<string, int>
+{
+    { "C#", 80 },
+    { "HTML", 85 },
+    { "CSS", 80 },
+    { "JavaScript", 70 },
+    { "SQL", 75 },
+    { "Git", 70 },
+    { "GitHub", 80 },
+    { "Docker", 50 }
+};
+    var education = new List<(string School, string Course, string Year)>
+    {
+        ("Asian College of technology", "BS Information Technology", "2024 - Present"),
+        ("Carcar Academy Technical School Inc.", "TVL-ICT Strand", "2022 - 2024")
+    };
+    var hobbies = new List<string> { "Coding", "Gaming", "Music", "Research", "Game Dev" };
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@fullName - Profile</title>
+    <link rel="stylesheet" href="~/css/site.css" />
+</head>
+<body>
+    <div class="card">
+        <div class="header">
+            <img src="images\johnny.jpg" alt="@fullName" class="avatar" />
+            <h1>@fullName</h1>
+            <p>@title</p>
+        </div>
+
+        <div class="content">
+            <section class="full">
+                <h2>About Me</h2>
+                <p>@about</p>
+            </section>
+
+            <section>
+                <h2>Contact</h2>
+                <ul class="contact">
+                    <li>📧 @email</li>
+                    <li>📞 @phone</li>
+                    <li>@github</li>
+                    <li>📍 @location</li>
+                </ul>
+            </section>
+
+            <section>
+                <h2>Skills</h2>
+                @foreach (var s in skills)
+                {
+                    <div class="skill">
+                        <span>@s.Key (@s.Value%)</span>
+                        <div class="bar"><div style="width:@(s.Value)%"></div></div>
+                    </div>
+                }
+            </section>
+
+            <section>
+                <h2>Education</h2>
+                @foreach (var e in education)
+                {
+                    <div class="edu">
+                        <strong>@e.School</strong><br />
+                        @e.Course<br />
+                        <small>@e.Year</small>
+                    </div>
+                }
+            </section>
+
+            <section>
+                <h2>Hobbies &amp; Interests</h2>
+                <div class="tags">
+                    @foreach (var h in hobbies)
+                    {
+                        <span>@h</span>
+                    }
+                </div>
+            </section>
+        </div>
+
+        <footer>© @DateTime.Now.Year @fullName. Built with ASP.NET Core Razor Pages.</footer>
+    </div>
+</body>
+</html>
