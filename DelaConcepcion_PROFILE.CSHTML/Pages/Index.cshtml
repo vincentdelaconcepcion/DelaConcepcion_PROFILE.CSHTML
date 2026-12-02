@@ -6,21 +6,11 @@
     var fullName = "Vincent Dela Concepcion";
     var title = "BS Information Technology Student";
     var about = "I am a passionate student who loves building web applications and learning new technologies. I enjoy solving problems and turning ideas into working software.";
-    var email = "juan.delacruz@email.com";
-    var phone = "+63 900 000 0000";
+    var email = "delaconcepcionvincent@gmail.com";
+    var phone = "+63 907 028 8021";
     var github = "github.com/vincentdelaconcepcion";
     var location = "Carcar City, Cebu, Philippines";
-    var skills = new Dictionary<string, int>
-{
-    { "C#", 80 },
-    { "HTML", 85 },
-    { "CSS", 80 },
-    { "JavaScript", 70 },
-    { "SQL", 75 },
-    { "Git", 70 },
-    { "GitHub", 80 },
-    { "Docker", 50 }
-};
+    var skills = new List<string> { "C#", "HTML", "CSS", "JavaScript", "SQL", "Git", "GitHub", "Docker" };
     var education = new List<(string School, string Course, string Year)>
     {
         ("Asian College of technology", "BS Information Technology", "2024 - Present"),
@@ -34,12 +24,12 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>@fullName - Profile</title>
-    <link rel="stylesheet" href="~/css/site.css" />
+    <link rel="stylesheet" href="~/css/Profiledesign.css" />
 </head>
 <body>
     <div class="card">
         <div class="header">
-            <img src="images\johnny.jpg" alt="@fullName" class="avatar" />
+            <img src="images\vincent.jpg" alt="@fullName" class="avatar" />
             <h1>@fullName</h1>
             <p>@title</p>
         </div>
@@ -61,12 +51,21 @@
             </section>
 
             <section>
+                <h2>Personal Information</h2>
+                <ul class="contact">
+                    <li>📧 @email</li>
+                    <li>📞 @phone</li>
+                    <li>@github</li>
+                    <li>📍 @location</li>
+                </ul>
+            </section>
+
+            <section>
                 <h2>Skills</h2>
                 @foreach (var s in skills)
                 {
                     <div class="skill">
-                        <span>@s.Key (@s.Value%)</span>
-                        <div class="bar"><div style="width:@(s.Value)%"></div></div>
+                        <span>@s</span>
                     </div>
                 }
             </section>
