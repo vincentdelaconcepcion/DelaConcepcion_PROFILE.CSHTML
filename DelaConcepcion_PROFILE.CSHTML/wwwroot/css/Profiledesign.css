@@ -3,11 +3,6 @@ body {
     margin-bottom: 60px;
 }
 
-* {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-}
 
 body {
     font-family: 'Segoe UI', Tahoma, sans-serif;
@@ -80,7 +75,7 @@ body {
 
 section h2 {
     font-size: 18px;
-    color: #4c51bf;
+    color: black;
     border-bottom: 2px solid #e2e8f0;
     padding-bottom: 6px;
     margin-bottom: 14px;
