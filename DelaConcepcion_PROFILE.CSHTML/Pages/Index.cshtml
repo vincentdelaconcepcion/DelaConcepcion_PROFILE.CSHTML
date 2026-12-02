@@ -17,6 +17,15 @@
         ("Carcar Academy Technical School Inc.", "TVL-ICT Strand", "2022 - 2024")
     };
     var hobbies = new List<string> { "Coding", "Gaming", "Music", "Research", "Game Dev" };
+    var projects = new List<(string Name, string Description, string Language, string Color)>
+    {
+        ("MAUIverter", "MAUIverter Activity in MOBAPP", "C#", "#6f5ad6"),
+        ("My-Gallery-Website", "A Gallery full of memorable polaroid pics about my life", "CSS", "#6a3f9f"),
+        ("Pokemon_CollectionView", "A collection view project using Collection View in .NET MAUI APP", "C#", "#6f5ad6"),
+        ("POS-system-ACT", "Group Project: creating a Point of Sales System for a Dry Goods stores", "C#", "#6f5ad6"),
+        ("ACT-Lost-and-Found-System", "A system about Lost and Found Items in the Asian College of Technology", "JavaScript", "#f1e05a"),
+        ("GODOT-Cafe-Craze-Game", "a Godot Game about a Cafe Rougelike", "GDScript", "#4d6a85")
+    };
 }
 <!DOCTYPE html>
 <html lang="en">
@@ -28,72 +37,81 @@
 </head>
 <body>
     <div class="card">
-        <div class="header">
-            <img src="images\vincent.jpg" alt="@fullName" class="avatar" />
-            <h1>@fullName</h1>
-            <p>@title</p>
-        </div>
+        <div class="layout">
 
-        <div class="content">
-            <section class="full">
-                <h2>About Me</h2>
-                <p>@about</p>
-            </section>
+            <!-- LEFT: profile picture, contact, skills -->
+            <aside class="sidebar">
+                <img src="~/Images/vincent.jpg" alt="@fullName" class="avatar" />
+                <h1>@fullName</h1>
+                <p class="title">@title</p>
 
-            <section>
-                <h2>Contact</h2>
-                <ul class="contact">
-                    <li>📧 @email</li>
-                    <li>📞 @phone</li>
-                    <li>@github</li>
-                    <li>📍 @location</li>
-                </ul>
-            </section>
+                <section>
+                    <h2>Contact</h2>
+                    <ul class="contact">
+                        <li>📧 @email</li>
+                        <li>📞 @phone</li>
+                        <li>🔗 @github</li>
+                        <li>📍 @location</li>
+                    </ul>
+                </section>
 
-            <section>
-                <h2>Personal Information</h2>
-                <ul class="contact">
-                    <li>📧 @email</li>
-                    <li>📞 @phone</li>
-                    <li>@github</li>
-                    <li>📍 @location</li>
-                </ul>
-            </section>
-
-            <section>
-                <h2>Skills</h2>
-                @foreach (var s in skills)
-                {
-                    <div class="skill">
-                        <span>@s</span>
+                <section>
+                    <h2>Skills</h2>
+                    <div class="tags">
+                        @foreach (var s in skills)
+                        {
+                            <span>@s</span>
+                        }
                     </div>
-                }
-            </section>
+                </section>
+            </aside>
 
-            <section>
-                <h2>Education</h2>
-                @foreach (var e in education)
-                {
-                    <div class="edu">
-                        <strong>@e.School</strong><br />
-                        @e.Course<br />
-                        <small>@e.Year</small>
+            <!-- RIGHT: personal information, projects, education, hobbies -->
+            <main class="main">
+                <section>
+                    <h2>About Me</h2>
+                    <p>@about</p>
+                </section>
+
+                <section>
+                    <h2>Projects</h2>
+                    <div class="projects">
+                        @foreach (var p in projects)
+                        {
+                            <a class="project" href="https://github.com/vincentdelaconcepcion/@p.Name" target="_blank" rel="noopener">
+                                <strong>@p.Name</strong>
+                                <p>@p.Description</p>
+                                <small><span class="dot" style="background:@p.Color"></span>@p.Language</small>
+                            </a>
+                        }
                     </div>
-                }
-            </section>
+                </section>
 
-            <section>
-                <h2>Hobbies &amp; Interests</h2>
-                <div class="tags">
-                    @foreach (var h in hobbies)
+                <section>
+                    <h2>Education</h2>
+                    @foreach (var e in education)
                     {
-                        <span>@h</span>
+                        <div class="edu">
+                            <strong>@e.School</strong><br />
+                            @e.Course<br />
+                            <small>@e.Year</small>
+                        </div>
                     }
-                </div>
-            </section>
+                </section>
+
+                <section>
+                    <h2>Hobbies &amp; Interests</h2>
+                    <div class="tags">
+                        @foreach (var h in hobbies)
+                        {
+                            <span>@h</span>
+                        }
+                    </div>
+                </section>
+            </main>
         </div>
 
-        <footer>© @DateTime.Now.Year @fullName. Built with ASP.NET Core Razor Pages.</footer>
+       
     </div>
 </body>
 </html>
