@@ -9,6 +9,7 @@ body {
     background-image: url('images\codingbg.jpg');
     background-size: cover;
     background-position: center;
+    background-color: blanchedalmond;
     background-repeat: no-repeat;
     background-attachment: fixed;
     min-height: 100vh;
@@ -25,7 +26,7 @@ body {
     max-width: 1100px;
     border-radius: 20px;
     overflow: hidden;
-    box-shadow: 0 20px 50px rgba(0,0,0,.25);
+    box-shadow: 0 20px 50px rgba(200,056,055,.25);
 }
 
 .layout {
@@ -108,23 +109,23 @@ section h2 {
 }
 
     .project:hover {
-        border-color: #667eea;
-        box-shadow: 0 4px 14px rgba(102,126,234,.2);
+        border-color: #FAEBD7;
+        box-shadow: 0 4px 14px rgba(250, 235, 215);
     }
 
     .project strong {
-        color: #4c51bf;
+        color: #000000;
         word-break: break-word;
     }
 
     .project p {
         font-size: 14px;
-        color: #4a5568;
+        color: #000000;
         flex: 1;
     }
 
     .project small {
-        color: #718096;
+        color: #000000;
         display: flex;
         align-items: center;
         gap: 6px;
@@ -141,7 +142,7 @@ section h2 {
 .edu {
     margin-bottom: 12px;
     padding-left: 12px;
-    border-left: 3px solid #667eea;
+    border-left: 3px solid #FAEBD7;
 }
 
     .edu small {
@@ -150,13 +151,15 @@ section h2 {
 
 .tags span {
     display: inline-block;
-    background: #ebf4ff;
-    color: #4c51bf;
+    background: #fff;
+    color: #000000;
     padding: 6px 14px;
     border-radius: 20px;
     margin: 0 6px 8px 0;
     font-size: 14px;
 }
+
+
 
 
 

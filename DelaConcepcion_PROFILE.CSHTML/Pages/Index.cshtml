@@ -8,7 +8,7 @@
     var about = "I am a passionate student who loves building web applications and learning new technologies. I enjoy solving problems and turning ideas into working software.";
     var email = "delaconcepcionvincent@gmail.com";
     var phone = "+63 907 028 8021";
-    var github = "github.com/vincentdelaconcepcion";
+    var github = "https://github.com/vincentdelaconcepcion";
     var location = "Carcar City, Cebu, Philippines";
     var skills = new List<string> { "C#", "HTML", "CSS", "JavaScript", "SQL", "Git", "GitHub", "Docker" };
     var education = new List<(string School, string Course, string Year)>
@@ -42,9 +42,10 @@
             <!-- LEFT: profile picture, contact, skills -->
             <aside class="sidebar">
                 <img src="~/Images/vincent.jpg" alt="@fullName" class="avatar" />
+                <center>
                 <h1>@fullName</h1>
                 <p class="title">@title</p>
-
+                </center>
                 <section>
                     <h2>Contact</h2>
                     <ul class="contact">
@@ -93,7 +94,7 @@
                     {
                         <div class="edu">
                             <strong>@e.School</strong><br />
-                            @e.Course<br />
+                            @e.Course<br/>
                             <small>@e.Year</small>
                         </div>
                     }
@@ -104,7 +105,7 @@
                     <div class="tags">
                         @foreach (var h in hobbies)
                         {
-                            <span>@h</span>
+                            <span class="hobby">@h</span>
                         }
                     </div>
                 </section>
